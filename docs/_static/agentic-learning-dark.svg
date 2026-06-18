@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 280" width="860" height="280" role="img" aria-label="Agentic Learning logo">
+  <title>Agentic Learning</title>
+  <rect x="0" y="0" width="860" height="280" fill="#1A1A18"/>
+  <rect x="66" y="72" width="126" height="34" rx="11" fill="#CC785C"/>
+  <rect x="66" y="124" width="126" height="34" rx="11" fill="#F0EEE6"/>
+  <rect x="66" y="176" width="126" height="34" rx="11" fill="#F0EEE6"/>
+  <circle cx="129" cy="141" r="84" fill="none" stroke="#F0EEE6" stroke-width="14" opacity="0.18"/>
+  <path d="M238 193V82h22l45 75 45-75h22v111h-24v-69l-35 58h-16l-35-58v69h-24Z" fill="#F0EEE6"/>
+  <path d="M392 193V82h24v90h57v21h-81Z" fill="#F0EEE6"/>
+  <path d="M492 193V82h78v21h-54v23h48v20h-48v26h56v21h-80Z" fill="#F0EEE6"/>
+  <path d="M594 193V82h24l52 70V82h23v111h-22l-54-72v72h-23Z" fill="#F0EEE6"/>
+  <text x="238" y="238" fill="#F0EEE6" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="38" font-weight="650">agentic learning</text>
+</svg>

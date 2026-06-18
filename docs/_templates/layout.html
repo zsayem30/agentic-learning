@@ -1,0 +1,33 @@
+{% extends "!layout.html" %}
+
+{% block extrahead %}
+{{ super() }}
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("agenticLearningTheme");
+    document.documentElement.dataset.theme = saved === "dark" ? "dark" : "light";
+  } catch (error) {
+    document.documentElement.dataset.theme = "light";
+  }
+})();
+</script>
+{% endblock %}
+
+{% block sidebartitle %}
+{%- set _root_doc = root_doc|default(master_doc) %}
+<a href="{{ pathto(_root_doc) }}" class="aw-sidebar-logo-link" aria-label="Agentic Learning home">
+  <span class="aw-sidebar-logo" aria-hidden="true"></span>
+</a>
+
+{%- if READTHEDOCS or DEBUG %}
+  {%- if theme_version_selector or theme_language_selector %}
+    <div class="switch-menus">
+      <div class="version-switch"></div>
+      <div class="language-switch"></div>
+    </div>
+  {%- endif %}
+{%- endif %}
+
+{%- include "searchbox.html" %}
+{% endblock %}

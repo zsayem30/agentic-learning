@@ -29,6 +29,18 @@ python agentic-learning/scripts/learning/al.py bootstrap-markitdown
 python agentic-learning/scripts/learning/al.py new-study my-study --title "My Study"
 ```
 
+## Documentation
+
+The publishable documentation site lives in `docs/` and is configured for Read
+the Docs with `.readthedocs.yaml`.
+
+Local build:
+
+```bash
+python -m pip install -r docs/requirements.txt
+python -m sphinx -b html docs docs/_build/html
+```
+
 Place a report at:
 
 ```text

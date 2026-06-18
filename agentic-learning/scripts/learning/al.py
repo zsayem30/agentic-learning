@@ -884,12 +884,26 @@ def cmd_privacy_scan(args: argparse.Namespace) -> None:
     terms = [term.lower() for term in args.term]
     if not terms:
         terms = ["private_corpus_marker", "do_not_publish_marker"]
-    ignored_parts = {".git", "__pycache__", ".pytest_cache", ".venv", "venv", "node_modules"}
+    ignored_parts = {".git", "__pycache__", ".pytest_cache", ".venv", "venv", "node_modules", "_build"}
+    ignored_suffixes = {
+        ".pdf",
+        ".png",
+        ".jpg",
+        ".jpeg",
+        ".gif",
+        ".svg",
+        ".ico",
+        ".eot",
+        ".ttf",
+        ".woff",
+        ".woff2",
+        ".map",
+    }
     hits: list[str] = []
     for path in root.rglob("*"):
         if path.is_dir() or any(part in ignored_parts for part in path.parts):
             continue
-        if path.suffix.lower() in {".pdf", ".png", ".jpg", ".jpeg", ".gif", ".svg"}:
+        if path.suffix.lower() in ignored_suffixes:
             continue
         try:
             text = path.read_text(encoding="utf-8", errors="ignore").lower()
