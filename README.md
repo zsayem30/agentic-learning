@@ -34,6 +34,9 @@ python agentic-learning/scripts/learning/al.py new-study my-study --title "My St
 The publishable documentation site lives in `docs/` and is configured for Read
 the Docs with `.readthedocs.yaml`.
 
+For copy/paste OpenCode prompts, start with
+[`USER_PROMPT_GUIDE.md`](USER_PROMPT_GUIDE.md).
+
 Local build:
 
 ```bash

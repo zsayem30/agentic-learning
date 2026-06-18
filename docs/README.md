@@ -20,6 +20,7 @@ Primary pages:
 - `getting-started.md`
 - `workflow.md`
 - `opencode-workflow.md`
+- `prompting-guide.md`
 - `framework-design.md`
 - `paper-ingestion-workflow.md`
 - `markitdown-conversion.md`
