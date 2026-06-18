@@ -1,0 +1,11 @@
+schema_version: 1
+slug: example-study
+title: Example Study
+status: created
+privacy: private-by-default
+paths:
+  reports: sources/reports
+  papers: sources/papers
+  lecture_series: sources/lecture-series
+  knowledge: knowledge
+  results: results

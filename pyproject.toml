@@ -1,0 +1,17 @@
+[project]
+name = "agentic-learning"
+version = "0.1.0"
+description = "Standalone agent-assisted research-to-learning workflow scaffold."
+requires-python = ">=3.10"
+dependencies = [
+  "pyyaml>=6.0",
+  "markitdown[all]>=0.1.2"
+]
+
+[project.optional-dependencies]
+dev = []
+conversion = ["markitdown[all]>=0.1.2"]
+
+[tool.agentic-learning]
+privacy = "studies-private-by-default"
+optional_integrations = ["agent-wiki"]

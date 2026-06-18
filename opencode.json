@@ -1,0 +1,202 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "learning-orchestrator",
+  "share": "manual",
+  "autoupdate": "notify",
+  "instructions": [
+    "AGENTS.md",
+    "agentic-learning/AGENTS.md"
+  ],
+  "skills": {
+    "paths": [
+      "agentic-learning/.opencode/skills"
+    ]
+  },
+  "references": {
+    "agentic-learning": {
+      "path": "./agentic-learning",
+      "description": "Standalone Agentic Learning framework assets, scripts, agents, templates, and study workspaces."
+    }
+  },
+  "mcp": {
+    "markitdown": {
+      "type": "local",
+      "command": [
+        "uvx",
+        "markitdown-mcp"
+      ],
+      "enabled": true,
+      "env": {
+        "UV_TOOL_DIR": ".opencode/uv-tools",
+        "UV_CACHE_DIR": ".opencode/uv-cache"
+      }
+    }
+  },
+  "experimental": {
+    "mcp_timeout": 120000
+  },
+  "permission": {
+    "read": "allow",
+    "glob": "allow",
+    "grep": "allow",
+    "list": "allow",
+    "edit": "ask",
+    "bash": {
+      "*": "ask",
+      "git status*": "allow",
+      "git diff*": "allow",
+      "git log*": "allow",
+      "python agentic-learning/scripts/learning/al.py*": "allow",
+      "python -m py_compile agentic-learning/scripts/learning/al.py*": "allow",
+      "python -m json.tool opencode.json*": "allow",
+      "uvx markitdown*": "allow",
+      "uvx markitdown-mcp*": "allow"
+    },
+    "external_directory": "ask",
+    "webfetch": "allow",
+    "task": "allow"
+  },
+  "watcher": {
+    "ignore": [
+      ".git/**",
+      "node_modules/**",
+      "agentic-learning/studies/**",
+      "**/__pycache__/**",
+      ".pytest_cache/**",
+      ".venv/**",
+      "venv/**",
+      ".paper-ingest/**",
+      ".paper-inbox/**",
+      "**/*.pdf"
+    ]
+  },
+  "agent": {
+    "learning-orchestrator": {
+      "description": "Coordinates the Agentic Learning pipeline across ingestion, synthesis, lecture building, studying, and optional wiki sync.",
+      "mode": "primary",
+      "prompt": "{file:./agentic-learning/.opencode/agents/learning-orchestrator.md}",
+      "color": "success"
+    },
+    "research-source-ingester": {
+      "description": "Extracts report references, manages paper ingestion status, and registers converted Markdown sources.",
+      "mode": "primary",
+      "prompt": "{file:./agentic-learning/.opencode/agents/research-source-ingester.md}",
+      "color": "accent"
+    },
+    "research-synthesizer": {
+      "description": "Builds source-grounded study guides from ingested reports and paper corpora.",
+      "mode": "primary",
+      "prompt": "{file:./agentic-learning/.opencode/agents/research-synthesizer.md}",
+      "color": "accent"
+    },
+    "lecture-builder": {
+      "description": "Drafts or revises exactly one lecture from a study guide and routed sources.",
+      "mode": "primary",
+      "prompt": "{file:./agentic-learning/.opencode/agents/lecture-builder.md}",
+      "color": "warning"
+    },
+    "lecture-verifier": {
+      "description": "Verifies one lecture for source grounding, citation coverage, and provenance.",
+      "mode": "primary",
+      "prompt": "{file:./agentic-learning/.opencode/agents/lecture-verifier.md}",
+      "color": "warning"
+    },
+    "study-guide": {
+      "description": "Interactive tutor that answers lecture questions, logs Q&A, and consolidates on explicit finish.",
+      "mode": "primary",
+      "prompt": "{file:./agentic-learning/.opencode/agents/study-guide.md}",
+      "color": "warning",
+      "permission": {
+        "edit": "allow",
+        "bash": {
+          "*": "ask",
+          "python agentic-learning/scripts/learning/al.py*": "allow"
+        },
+        "external_directory": "ask"
+      }
+    },
+    "agent-wiki-bridge": {
+      "description": "Optionally syncs Agentic Learning study state into a compatible agent-wiki backend.",
+      "mode": "primary",
+      "prompt": "{file:./agentic-learning/.opencode/agents/agent-wiki-bridge.md}",
+      "color": "accent"
+    }
+  },
+  "command": {
+    "al-doctor": {
+      "description": "Check Agentic Learning installation and optional agent-wiki bridge capabilities.",
+      "agent": "learning-orchestrator",
+      "template": "Run Agentic Learning doctor and summarize setup status.\n\n!`python agentic-learning/scripts/learning/al.py doctor $ARGUMENTS`"
+    },
+    "al-new-study": {
+      "description": "Create a private-by-default Agentic Learning study workspace.",
+      "agent": "learning-orchestrator",
+      "template": "Create a new study workspace. Pass: <slug> --title \"Title\".\n\n!`python agentic-learning/scripts/learning/al.py new-study $ARGUMENTS`"
+    },
+    "al-ingest-research-sources": {
+      "description": "Extract references from a deep research report and write a manual paper checklist.",
+      "agent": "research-source-ingester",
+      "template": "Ingest research sources. Pass: <study> <report.md>.\n\n!`python agentic-learning/scripts/learning/al.py ingest-report $ARGUMENTS`\n\nThen explain remaining manual/download/convert work."
+    },
+    "al-paper-ingest-status": {
+      "description": "Show paper ingestion status for a study.",
+      "agent": "research-source-ingester",
+      "template": "Show paper ingestion status for this study.\n\n!`python agentic-learning/scripts/learning/al.py paper-status $ARGUMENTS --show-refs`"
+    },
+    "al-bootstrap-markitdown": {
+      "description": "Install native MarkItDown dependencies into the project virtual environment.",
+      "agent": "research-source-ingester",
+      "template": "Bootstrap the native MarkItDown conversion environment.\n\n!`python agentic-learning/scripts/learning/al.py bootstrap-markitdown $ARGUMENTS`"
+    },
+    "al-convert-paper": {
+      "description": "Convert a local PDF or document to Markdown with MarkItDown and register it for a study reference.",
+      "agent": "research-source-ingester",
+      "template": "Convert a local source with MarkItDown. Pass: <study> --ref <n> --input <file.pdf>.\n\n!`python agentic-learning/scripts/learning/al.py convert-paper $ARGUMENTS`\n\nThen run paper status and report whether the source is now registered."
+    },
+    "al-synthesize-reading-guide": {
+      "description": "Build synthesis pack and guide the agent to write a source-grounded study guide.",
+      "agent": "research-synthesizer",
+      "template": "Build a synthesis pack for this study, then write or validate a study guide.\n\n!`python agentic-learning/scripts/learning/al.py synthesis-pack $ARGUMENTS`\n\nRead the generated pack and routed sources. Write `agentic-learning/studies/<study>/sources/reports/study_guide.md` with `### Lecture N: Title` headings and citation markers. Then run synthesis validation."
+    },
+    "al-lecture-scaffold": {
+      "description": "Scaffold lecture-series folders from a study guide.",
+      "agent": "lecture-builder",
+      "template": "Scaffold lectures. Pass: <study> --guide <guide.md>.\n\n!`python agentic-learning/scripts/learning/al.py lecture-scaffold $ARGUMENTS`\n\nThen run `python agentic-learning/scripts/learning/al.py lecture-validate <study>`."
+    },
+    "al-build-lecture": {
+      "description": "Draft or revise exactly one lecture.",
+      "agent": "lecture-builder",
+      "template": "Build exactly one lecture. Pass: <study> <lecture-number>.\n\nFirst run context/validation as needed:\n!`python agentic-learning/scripts/learning/al.py study-context $ARGUMENTS`\n\nThen edit only that lecture's `Lecture.md`, cite sources as `[n]`, and run `python agentic-learning/scripts/learning/al.py lecture-validate $ARGUMENTS`."
+    },
+    "al-verify-lecture": {
+      "description": "Verify exactly one lecture.",
+      "agent": "lecture-verifier",
+      "template": "Verify exactly one lecture. Pass: <study> <lecture-number>.\n\n!`python agentic-learning/scripts/learning/al.py lecture-validate $ARGUMENTS`\n\nRead the lecture folder and cited sources, then write `Verifier-Report.md` with verdict `verified`, `needs_revision`, or `blocked`."
+    },
+    "al-study-lecture": {
+      "description": "Start an interactive study-guide tutoring session.",
+      "agent": "study-guide",
+      "template": "Start a study session. Pass: <study> <lecture-number>.\n\n!`python agentic-learning/scripts/learning/al.py study-context $ARGUMENTS`\n\nAnswer learner questions and append every learner-facing Q&A using `study-append --json-stdin`."
+    },
+    "al-study-log-status": {
+      "description": "Show pending and consolidated study-log entries.",
+      "agent": "study-guide",
+      "template": "Show study-log status. Pass: <study> <lecture-number>.\n\n!`python agentic-learning/scripts/learning/al.py study-log-status $ARGUMENTS`"
+    },
+    "al-study-finish": {
+      "description": "Consolidate pending study Q&A into one lecture.",
+      "agent": "study-guide",
+      "template": "Finish a study session. Pass: <study> <lecture-number>.\n\n!`python agentic-learning/scripts/learning/al.py study-consolidation-pack $ARGUMENTS`\n\nClassify pending entries, edit only that lecture's `Lecture.md`, record consolidation with `study-record-consolidation`, and run `lecture-validate`."
+    },
+    "al-wiki-sync": {
+      "description": "Sync study state into optional agent-wiki backend or queue it.",
+      "agent": "agent-wiki-bridge",
+      "template": "Sync this study with optional agent-wiki. Pass: <study>.\n\n!`python agentic-learning/scripts/learning/al.py wiki-sync $ARGUMENTS`"
+    },
+    "al-privacy-scan": {
+      "description": "Scan the public scaffold for private terms before publishing.",
+      "agent": "learning-orchestrator",
+      "template": "Run the privacy scan. Add repeated `--term` arguments for project-specific private terms.\n\n!`python agentic-learning/scripts/learning/al.py privacy-scan --root . $ARGUMENTS`"
+    }
+  }
+}

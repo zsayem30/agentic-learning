@@ -1,0 +1,32 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+node_modules/
+
+# Study workspaces are private by default. Commit a study only by explicitly
+# adjusting this ignore rule in that project.
+agentic-learning/studies/*
+!agentic-learning/studies/.gitkeep
+!agentic-learning/studies/README.md
+agentic-learning/knowledge/*.jsonl
+!agentic-learning/knowledge/README.md
+!agentic-learning/knowledge/.gitkeep
+
+# Transient paper handling.
+.paper-ingest/
+.paper-inbox/
+**/.paper-ingest/
+**/.paper-inbox/
+**/*.pdf
+
+# OpenCode runtime caches.
+.opencode/uv-cache/
+.opencode/uv-tools/
+.opencode/package-lock.json
+agent-wiki/
